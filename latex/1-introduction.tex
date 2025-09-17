@@ -1,0 +1,49 @@
+\chapter{Introduction}
+
+This work takes a deep dive into the technology used in digital identity wallets and the current state of the industry. The technologies used in this context are part of the fields of cryptography, distributed systems, and decentralized systems.
+
+Based on the current available solutions, we will try to identify an area that could be improved to benefit the entities involved.
+
+\section{Digital identity wallets background}
+
+The challenges surrounding the identity of a person have evolved over time and traditional security features based on watermarks, embossing, embedded chips, etc. have increased in complexity and costs, with up to €150 per card in production costs~\cite{jrc-science-blockchain-in-edu}. Other credentials in the physical wallet such as credit cards, airline boarding passes or loyalty cards have evolved separately and are already generally available in mobile wallet applications~\cite{oidf-oid4vc-whitepaper}. The transition of identity credentials from offline to online presents a new set of challenges and opportunities. Although offline solutions have improved considerably, most of their features are not transferable in the online context, causing digital forgery fraud rate to reach 57.5\% of all document fraud in 2024, from just 3.4\% in 2021~\cite{identity-fraud}. With more companies and institutions adopting online tools for the operations of their users, they are still relying on the security features used in physical documents, which are difficult to read with precision, leading to vulnerabilities. 
+
+The current hybrid solutions that validate physical documents and digitalize the data are vulnerable to the recent advances in generative artificial intelligence, which make it easy to forge images and videos, including those of documents or biometrics.
+
+Digital identity wallets take a completely digital approach and improve security and privacy for all parties. Frequent scenarios like salary check for a loan application or age verification for an online service can be completed without revealing the actual values or other information from your documents and without notifying the employers or authorities, while guaranteeing that the information is correct to the other party~\cite{microsoft-zk-credentials}.
+
+\section{Objectives}
+This work has the following objectives:
+
+\begin{itemize}
+    \item Research in what companies and institutions digital identity is currently used and understand their use cases.
+    \item Aggregate the current solutions that are readily available.
+    \item Deep dive into the underlying technology and frameworks.
+    \item Explore improvement areas.
+    \item Implement a proof-of-concept solution for a potential improvement and evaluate the benefits and challenges.
+\end{itemize}
+
+\section{Motivation}
+
+Digital identity solutions have seen good adoption rates and will become increasingly impactful in our daily lives. Initiatives in the United States and the European Union expect broad implementation and adoption by 2026, while big tech leaders like Apple, Google, Microsoft or Samsung already provide support for digital credentials in their proprietary Wallet applications.
+
+In order to better understand its potential we believe an overview of the underlying technology would be useful and understanding current implementations would bring important insights. 
+
+\section{Contribution}
+
+The first part of this thesis provides a synthesis of current knowledge on digital identity wallets. Since this is an emerging technology from the last couple of years, the developments have been fragmented based on the needs of the organizations that invested in it. The aim is to provide a clear picture of the state of the industry from which new ideas and opportunities for improvement can arise.
+
+The second part is about aggregating the solutions and identifying the gaps that appear when confronting them with the known use cases of users. To exemplify a potential improvement area, a proof-of-concept implementation is provided. The implementation will extend an open source library for identity wallets that is compliant with the general standards.
+
+There are multiple companies that provide infrastructure for digital wallets and also multiple open source libraries. We chose to extend Walt.ID due to its flexibility in terms of decentralised identifiers, scalable architecture with decoupled APIs and active maintenance.
+
+\section{Outline}
+This thesis is structured as follows:
+
+\begin{itemize}
+    \item \textbf{Chapter 1 - Introduction}: Briefly providing the context needed to understand digital identity wallets and what this work tries to achieve in this field.
+    \item \textbf{Chapter 2 - Preliminaries}: The technical notions that form the foundation for digital identity wallets, such as: public key cryptography, decentralized identifiers, digital signatures and essential standards.
+    \item \textbf{Chapter 3 - Main contribution}: An inquiry into the existing knowledge on the topic of this thesis followed by an analysis of how the current solutions serve the user needs and what opportunities for improvement surface. Will also exemplify a proof-of-concept implementation for one impactful improvement idea.
+    \item \textbf{Chapter 4 - Conclusion}: Concludes the main takeaways from this work and suggests further developments that can take place in this scope.
+    
+\end{itemize}

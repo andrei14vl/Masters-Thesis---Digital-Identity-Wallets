@@ -1,0 +1,9 @@
+\chapter{Conclusion}
+
+With Verifier Credentials, the Holder briefly takes the Verifier role for verifying them. One critical element of the trust model of digital credentials is that the Verifier trusts the Issuer. Without this trust relationship digital credentials become redundant.
+
+Therefore a limitation of Verifier Credentials is that they depend on the authorities that issue them. Singular such authorities would be ideal per country or globally. With multiple such authorities the question of trust would arise again. Effectively just shifting the subject of trust from Verifiers to Issuers. Part of the EUDI framework, countries in the European Union publish Lists of Trusted Lists that contain certified Trust Service Providers. This data could make it easier to obtain Verifier Credentials and for Holders to trust them.
+
+With more requirements from Verifiers, a potential effect could be that they delegate operations to trusted verifiers specialized on certain sensitive credentials. Further research is needed to understand how Holder privacy can be protected in these cases.
+
+The current proof-of-concept implementation adds a new manual step in the dialogue between Verifiers and Holders during the Credential Presentation. In order to integrate this step in the Presentation flow, the standard for the transport layer needs to be extended. Further work is necessary to create a specification for it.

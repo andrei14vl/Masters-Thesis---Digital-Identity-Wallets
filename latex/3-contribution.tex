@@ -1,0 +1,202 @@
+\chapter{Main contribution}
+
+We are going to provide an overview of the standards for credentials and the organisations invested in Digital identity wallets. These are important for understanding their capabilities and the domains where they can be used. 
+
+\section{Credential format standards overview}
+The main standards for credential formats are specified by the W3C Verifiable Credentials, mobile Driver License - ISO 18013-5 and IETF SD-JWT. They differ in terms of data models and algorithms used for guaranteeing the authenticity of the payloads.
+
+Even though the data models differ, the payloads are based on fixed credential schemes which are compatible with all three standards. This contributes to the interchangeability between Wallet implementations and makes the choice of standards depend mostly on functionality. One impactful difference between data models that contributes to the evolution of components of the standard is in terms of semantics. W3C VC uses JSON-LD and SD-JWT supports it optionally,  which offers rich semantic capabilities and simplifies the management of credential schemes and complex data relationships.
+
+In terms of use cases, W3C VC is the most general purpuse standard, while ISO 18013-5 is specialised on identity credentials issued by public institutions, and SD-JWT is specialized on fine-grained privacy control within credentials.
+
+\begin{table}[ht]
+    \centering
+    \resizebox{\textwidth}{!}{\begin{tabular}[t]{l||c||c||c} 
+          Standard/Property&W3C Verifiable Credentials&  mDL (ISO 18013-5)& IETF SD-JWT\\\midrule \midrule
+          Interoperability& Advanced&  Good& Good\\
+          Use case&General&  Driver licenses& Sensitive data\\
+          Legal support&EU eIDAS&  U.S DMV, eIDAS& EU eIDAS\\
+          Drivers&Community&  Public institutions& Community\\
+ Selective disclosure& Based on proof format& Specific mDL senarios&Specialized\\
+ Semantics& Rich JSON-LD& Identity standardized&Optional JSON-LD\\ 
+    \end{tabular}}
+    \caption{Credential format standards}
+    \label{tab:cred-standards-tbl}
+\end{table}
+
+\section{Use cases and user needs}
+
+End users generally expect an application such as a Digital Identity Wallet to handle the differences between standards and provide a coherent and intuitive experience. In \autoref{tab:usecase-tbl} we consider the functionalities of the credential standards collectively when we analyse how they meet the high level user needs.
+
+\begin{table}
+    \centering
+    \begin{tabular}{c||c||c}
+         User/Needs&  Holders& Verifiers\\\midrule\midrule
+         Security&  Partially improved& Improved\\
+ Trust& Not improved&Improved\\
+ Privacy& Improved&Improved\\
+ Process efficency& Improved&Improved \\
+    \end{tabular}
+    \caption{User needs}
+    \label{tab:usecase-tbl}
+\end{table}
+
+\begin{itemize}
+    \item Holders
+    \begin{itemize}
+        \item Security: Indirectly improved. It doesn't improve the security of a transaction between them and a verifier, but they are more safe from getting their credentials stolen and being impersonated.
+        \item Trust: Little improvement on misuse from the verifier side. Trusting verifiers can defined in terms of: are they who they say they are, are considered eligible to access the information they requested, have the intentions they say they have, or eliminated some chances of accidental breaches.
+        \item Privacy: Holders can provide less information through Selective Disclosure and through Self Sovereign Identity they communicate directly with the Verifiers without involving or notifying the Issuers.
+        \item Process efficiency: Credentials are more easily available in their wallets than in physical form and easier to share.
+    \end{itemize}
+    \item Organisations
+    \begin{itemize}
+        \item Security: Are better protected from cases of stolen identities that gain access to sensitive functions.
+        \item Trust: Verifiers are protected from fake documents and impersonations.
+        \item Privacy: Direct communication channel with Holders, without notifying the Issuers.
+        \item Process efficiency: Improved significantly because credentials are obtained directly without involving other entities such as Issuers and verified instantly and precisely. There are fewer steps overall to obtain and verify a credential. 
+    \end{itemize}
+\end{itemize}
+    
+\section{Improvement areas}
+
+From this list of user needs, Holders could benefit most from further enhancements of the digital identity components in the area of Trust. 
+
+More specifically, in terms of trusting the verifiers: 
+    \begin{enumerate}
+        \item are they who they say they are: easily solved online through certificates, but more information could be provided to Holders to help them decide if they accept requests for credentials. Holders don't get more information about the Verifiers apart from the type of credentials they request. 
+        \item are they eligible to access the requested information: for the most sensitive information Verifiers should have to provide extra certificates to show if they are eligible to access it. Holders could use a symmetrical system that validates if the Verifiers have the required Credentials to access the Credentials they requested.
+        \item have the intentions they say they have: depending on the use case this could be mitigated if Holders could do the supposed operations and provide Verifiers only with a verifiable receipt, instead of the data required by the operations.
+        \item what is the impact of leaks or hacks: partially improved because credentials can't be reused, but the data can be exploited. Would also be improved with the solution from 3).
+    \end{enumerate}
+
+To summarize, 1) is more of a user experience improvement, 2) could protect Holders considerably from phishing attacks (which contribute to 80-95\% of cyber attacks ~\cite{phishing_stats}), and 3), 4) could be grouped together in a larger initiative to analyse what operations could be passed from Verifier to Holder, but it's highly dependant on use case.
+
+A few approaches for handling access control to credentials and improving  second category of trusting the verifiers:
+a) involve the issuer in the verification process to vouch for the Verifier;
+b) request a passcode from verifiers;
+c) request a verifiable credential from verifiers.
+
+
+\section{Proposed solution - Verifier Credentials}
+
+Credential standards would be extended with a field named 'requiredVerifierCredentials'.
+Issuers would need to provide these credentials to the Holders during the verification flow. For improved interoperability this aspect would need to be defined by both the credential standards and the communication protocols like OpenID for Verifiable Presentations (OIDC4VP).
+
+   \begin{figure}
+       \centering
+       \captionsetup{justification=centering}
+       \includegraphics[width=1\linewidth]{Screenshot 2025-06-16 at 18.23.04.png}
+       \caption{Proposed solution - Verification process.
+       \\New elements emphasized in dark blue}
+       \label{fig:verifier-credentials-proposal}
+   \end{figure}
+
+In \autoref{fig:verifier-credentials-proposal} we show how the proposed solution changes the Credential Verification Process. 
+
+The process has the following steps:
+\begin{itemize}
+    \item (1) - Holder receives the Authentication Request from Verifier and the Request Object.
+    \item (2) - Holder Wallet processes the Request Object, selects the credentials that match and checks if any of these credentials require a Verifier Credential. If this is true, the Wallet will request the type of Verifier Credential that is required according to the credentials in the presentation.
+    \item (3) - Wallet receives the Verifier Credential and verifies it.
+    \item (4) - If the Verifier Credential verification is successful, the flow continues as before, and sends the Presentations with the required Credentials to the Verifier.
+\end{itemize}
+
+\subsection{Proof of concept implementation}
+
+This solution could be illustrated by implementing a proof-of-concept in one of the open source libraries for Digital Identity Wallets:
+\begin{itemize}
+    \item Walt.ID~\cite{waltid-repository}
+    \begin{itemize}
+        \item all-in-one white label wallet and portal for issuing and verifying credentials.
+        \item scalable architecture with decoupled APIs.
+        \item supports: W3C VC, JWT SD.
+    \end{itemize}
+    \item Veramo~\cite{veramo-repository}
+    \begin{itemize}
+        \item monolitic API with plugins
+        \item supports: W3C VC, JWT SD.
+    \end{itemize}
+    \item ACA-Py~\cite{aca-py-repository}
+    \begin{itemize}
+        \item uses only blockchain DIDs
+    \end{itemize}
+    \begin{itemize}
+        \item limited to server side operations
+    \end{itemize}
+    \begin{itemize}
+        \item focused on blockchain storage for keys and credential schemes
+    \end{itemize}
+    \begin{itemize}
+        \item  supports: W3C VC, JSON-LD
+    \end{itemize}
+    \begin{itemize}
+        \item  requires more building blocks for a complete solution: OpenID4VC Plugin, Interface
+    \end{itemize}
+\end{itemize}
+
+The Walt.ID library is preferable due to its broad functionalities and distributed architecture.
+
+\subsection{Implementation in Walt.ID}
+
+\subsubsection{Credential format}
+Credential standards are loosely defined in Walt.ID, with individual definitions for each credential type. There is a separate repository that contains the credential definitions and a service that serves all the information needed by the other services to handle credentials (mapping and manifest)~\cite{waltid-credentials-modified}.
+
+To add a new field for verifier Credentials, it can either be added to `credentialSubject` or to the root of the JSON definition. To make it work for the general case regardless of the credential type it would be better to add it to the root of the JSON definition. Two new types of credentials will be added to validate also if the implementation still supports the types previously defined. First credential (named \textbf{Credit Card}) will \textit{require} the verifier to provide the other credential (named \textbf{DesignatedVerifier}). The DesignatedVerifier credential can have an empty subject and only have the type set to \textit{DesignatedVerifier}.
+
+CreditCard credential schema~\cite{waltid-credentials-modified}:
+
+\begin{lstlisting} [language=json, firstnumber=1]
+{
+    "@context": ["https://www.w3.org/2018/credentials/v1"],
+    "type": ["VerifiableCredential", "CreditCard"],
+    "credentialSubject": {
+        "cardNumber": "1234-5678-9011-1234",
+        "ownerName": "JOHN DOE",
+        "expiryDate": "01/2030",
+        "CVV": 123,
+        "id": "identity#bankId"
+    },
+    "id": "identity#BankId#3add94f4-28ec-42a1-8704-4e4aa51006b4",
+    "issued": "2025-06-01T00:00:00Z",
+    "issuer": {
+        "id": "did:key:z6MkrHKzgsahxBLyNAbLQyB1pcWNYC9GmywiWPgkrvntAZcj",
+        "image": {
+            "id": "https://images.squarespace-cdn.com/content/v1/609c0ddf94bcc0278a7cbdb4/1660296169313-K159K9WX8J8PPJE005HV/Walt+Bot_Logo.png?format=100w",
+            "type": "Image"
+        },
+        "name": "CH Authority",
+        "type": "Profile",
+        "url": "https://images.squarespace-cdn.com/content/v1/609c0ddf94bcc0278a7cbdb4/1660296169313-K159K9WX8J8PPJE005HV/Walt+Bot_Logo.png?format=100w"
+    },
+    "requiredVerifierCredentials": ["DesignatedVerifier"],
+    "validFrom": "2025-06-01T00:00:00Z",
+    "issuanceDate": "2025-06-01T00:00:00Z"
+}
+\end{lstlisting}
+
+\subsubsection{Wallet}
+\textbf{Interface}: to exemplify this solution more clearly, the verifierCredentials will be passed from Verifier to Holder manually as a JWT. The Wallet App will prevent the Holder from sending sensitive credentials that require a verifier credential, unless they provide a valid credential that matches the required type.
+
+\textbf{Backend}: on the backend side, the Wallet API will handle the verifier credentials. It needs to match the required verifier credentials with the provided one and to call the Verifier API to validate its signature.
+
+\textbf{Verifier}: without changes to the communication protocol, the Verifier can store its credentials in its wallet and copy the JWT of the required type and pass it to the Holder. This can happen manually without changes in the code.
+
+\subsubsection{Modified repositories}
+\begin{itemize}
+    \item walt-id/waltid-identity: Application interface and APIs~\cite{waltid-identity-modified}.
+    \item walt-id/waltid-credentials: New credential schemes that enforce the Verifier Credentials~\cite{waltid-credentials-modified}. 
+\end{itemize}
+
+\subsection{Credential presentation with Verifier Credential}
+
+In \autoref{fig:verifier-credential-input-screenshot} the dialogue that appears in the Wallet for credentials that require Verifier Credentials is shown. This happens during the Credential Presentation flow at step (2) as shown in \autoref{fig:verifier-credentials-proposal}.
+
+In this case, a Verifier Credential of type \textit{DesignatedVerifier} is required. It can be added as the JWT object of such credential that can be retrieved from the Wallet of the Verifier where their credentials are stored.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{images/VerifierCredentialsInterface.png}
+    \caption{Verifier Credential input in the Wallet presentation flow.}
+    \label{fig:verifier-credential-input-screenshot}
+\end{figure}
